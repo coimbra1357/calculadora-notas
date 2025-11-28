@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Notas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <h1>Calculadora de Notas - João Coimbra</h1>
+
+    <form id="formNotas">
+        <table>
+            <tr>
+                <th>Matéria</th>
+                <th>1º Tri</th>
+                <th>2º Tri</th>
+                <th>3º Tri</th>
+            </tr>
+
+            <tr>
+                <td>Português</td>
+                <td><input type="number" id="port1"></td>
+                <td><input type="number" id="port2"></td>
+                <td><input type="number" id="port3"></td>
+            </tr>
+
+            <tr>
+                <td>Matemática</td>
+                <td><input type="number" id="mat1"></td>
+                <td><input type="number" id="mat2"></td>
+                <td><input type="number" id="mat3"></td>
+            </tr>
+
+            <tr>
+                <td>Educação Física</td>
+                <td><input type="number" id="edf1"></td>
+                <td><input type="number" id="edf2"></td>
+                <td><input type="number" id="edf3"></td>
+            </tr>
+
+            <tr>
+                <td>Física</td>
+                <td><input type="number" id="fis1"></td>
+                <td><input type="number" id="fis2"></td>
+                <td><input type="number" id="fis3"></td>
+            </tr>
+
+            <tr>
+                <td>Projeto de Vida</td>
+                <td><input type="number" id="pv1"></td>
+                <td><input type="number" id="pv2"></td>
+                <td><input type="number" id="pv3"></td>
+            </tr>
+
+            <tr>
+                <td>Banco de Dados</td>
+                <td><input type="number" id="bd1"></td>
+                <td><input type="number" id="bd2"></td>
+                <td><input type="number" id="bd3"></td>
+            </tr>
+
+            <tr>
+                <td>Análise e Projeto de Sistemas</td>
+                <td><input type="number" id="aps1"></td>
+                <td><input type="number" id="aps2"></td>
+                <td><input type="number" id="aps3"></td>
+            </tr>
+
+            <tr>
+                <td>Ciência de Dados</td>
+                <td><input type="number" id="cd1"></td>
+                <td><input type="number" id="cd2"></td>
+                <td><input type="number" id="cd3"></td>
+            </tr>
+        </table>
+
+        <button type="button" onclick="calcular()">Calcular</button>
+    </form>
+
+    <div id="resultado"></div>
+
+    <script>
+        function calcular() {
+
+            const materias = [
+                { nome: "Português", ids: ["port1", "port2", "port3"] },
+                { nome: "Matemática", ids: ["mat1", "mat2", "mat3"] },
+                { nome: "Educação Física", ids: ["edf1", "edf2", "edf3"] },
+                { nome: "Física", ids: ["fis1", "fis2", "fis3"] },
+                { nome: "Projeto de Vida", ids: ["pv1", "pv2", "pv3"] },
+                { nome: "Banco de Dados", ids: ["bd1", "bd2", "bd3"] },
+                { nome: "Análise e Projeto de Sistemas", ids: ["aps1", "aps2", "aps3"] },
+                { nome: "Ciência de Dados", ids: ["cd1", "cd2", "cd3"] }
+            ];
+
+            let resultadoHTML = `
+                <h2>Resultado Final</h2>
+                <ul>
+            `;
+
+            materias.forEach(m => {
+                const n1 = Number(document.getElementById(m.ids[0]).value);
+                const n2 = Number(document.getElementById(m.ids[1]).value);
+                const n3 = Number(document.getElementById(m.ids[2]).value);
+
+                const soma = n1 + n2 + n3;
+                const status = soma >= 180 ? "APROVADO" : "REPROVADO";
+
+                resultadoHTML += `
+                    <li>
+                        <strong>${m.nome}:</strong> 
+                        Soma: ${soma} —
+                        <span class="${status === 'APROVADO' ? 'aprovado' : 'reprovado'}">
+                            ${status}
+                        </span>
+                    </li>
+                `;
+            });
+
+            resultadoHTML += "</ul>";
+
+            document.getElementById("resultado").innerHTML = resultadoHTML;
+        }
+    </script>
+
+</body>
+</html>
